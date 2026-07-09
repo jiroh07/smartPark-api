@@ -57,3 +57,48 @@ GET /api/lots/{lotId}/vehicles
 * All APIs use JSON
 * No authentication required
 * Uses in-memory database (data resets on restart)
+
+
+## Sample API Requests
+
+### Create Parking Lot
+
+POST /api/lots
+
+{
+"lotId": "lot1",
+"location": "Makati",
+"capacity": 2,
+"occupiedSpaces": 0
+}
+
+
+### Register Vehicle
+
+POST /api/vehicles
+
+{
+"licensePlate": "QQQ-123",
+"type": "Car",
+"ownerName": "John Dela Cruz"
+}
+
+
+### Check In Vehicle
+
+POST /api/lots/checkin?lotId=lot1&plate=QQQ-123
+
+
+### Check Out Vehicle
+
+POST /api/lots/checkout?plate=QQQ-123
+
+
+### View Parking Lot
+
+GET /api/lots/lot1
+
+
+### View Vehicles Currently Parked
+
+GET /api/lots/lot1/vehicles
